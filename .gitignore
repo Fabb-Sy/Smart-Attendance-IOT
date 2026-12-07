@@ -1,0 +1,35 @@
+# Kredensial sensitif (jangan di-commit ke Git)
+secrets.h
+**/secrets.h
+.env
+.env.*
+
+# Build artifacts Arduino IDE / Arduino CLI / ESP32
+build/
+*.bin
+*.elf
+*.map
+*.hex
+*.eep
+*.ino.cpp
+*.o
+*.a
+*.d
+.arduino/
+.pio/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# File sistem OS (Windows / macOS / Linux)
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Log & file sementara
+*.log
+*.tmp
