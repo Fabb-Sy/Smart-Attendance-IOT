@@ -1,13 +1,13 @@
-# Smart Attendance IoT (ESP32) — Enhanced Edition
+# Smart Attendance IoT (ESP32)
 
-Sistem presensi pintar berbasis **DOIT ESP32 DevKit V1** (branch **`enhance`**) yang menggabungkan pembacaan kartu **RFID MFRC522**, input manual **Keypad 4x4**, animasi wajah robot *Mochi* pada layar **OLED SSD1306**, deteksi kehadiran **Sensor Ultrasonik HC-SR04**, **Buzzer aktif**, serta pencatatan otomatis ke **Google Sheets** melalui **Google Apps Script**.
+Sistem presensi pintar berbasis **DOIT ESP32 DevKit V1** yang menggabungkan pembacaan kartu **RFID MFRC522**, input manual **Keypad 4x4**, animasi wajah robot *Mochi* pada layar **OLED SSD1306**, deteksi kehadiran **Sensor Ultrasonik HC-SR04**, **Buzzer aktif**, serta pencatatan otomatis ke **Google Sheets** melalui **Google Apps Script**.
 
 > **Tim Penyusun:** Arief Firmansyah (`250605110050`) & Fadhli Shabri Irawan (`250605110062`)  
-> **Catatan Branch:** Branch `enhance` ini hanya berisi firmware versi peningkatan (`esp32_classic_csi_ENHANCE/`). Untuk firmware versi dasar dan dokumentasi alur awal, lihat branch [`main`](../../tree/main).
+> **Catatan:** Seluruh firmware kini berada di satu folder, [`project-smart-attendance/`](./project-smart-attendance). Versi dasar lama (`esp32_classic_csi/`) dan dokumentasi alurnya masih bisa dilihat di riwayat Git (commit `e7e9442`).
 
 ---
 
-## Peningkatan pada Versi `ENHANCE`
+## Fitur Utama Firmware
 
 1. **Custom 4x4 Matrix Keypad Scanner (Tanpa Library `Keypad.h`):**
    - Dilengkapi *settling time* (µs), *3x oversampling* untuk menolak *phantom input* / EMI, *debounce* 40 ms, serta proteksi anti-*ghosting* jika lebih dari 1 tombol terbaca bersamaan.
@@ -27,15 +27,15 @@ Sistem presensi pintar berbasis **DOIT ESP32 DevKit V1** (branch **`enhance`**) 
 
 ---
 
-## Struktur Repositori (Branch `enhance`)
+## Struktur Repositori
 
 ```text
 .
 ├── .gitignore
 ├── LICENSE
 ├── README.md
-└── esp32_classic_csi_ENHANCE/
-    ├── esp32_classic_csi_ENHANCE.ino
+└── project-smart-attendance/
+    ├── project-smart-attendance.ino
     └── secrets.example.h
 ```
 
@@ -69,7 +69,7 @@ Library bawaan ESP32 Arduino Core yang digunakan: `SPI`, `Wire`, `WiFi`, `WiFiCl
 ## Cara Penggunaan
 
 1. **Siapkan File Kredensial (`secrets.h`):**
-   Salin file [`esp32_classic_csi_ENHANCE/secrets.example.h`](./esp32_classic_csi_ENHANCE/secrets.example.h) menjadi `esp32_classic_csi_ENHANCE/secrets.h`, lalu isi dengan Wi-Fi dan URL Web App Google Apps Script Anda:
+   Salin file [`project-smart-attendance/secrets.example.h`](./project-smart-attendance/secrets.example.h) menjadi `project-smart-attendance/secrets.h`, lalu isi dengan Wi-Fi dan URL Web App Google Apps Script Anda:
    ```cpp
    #define WIFI_SSID         "NAMA_WIFI_ANDA"
    #define WIFI_PASSWORD     "PASSWORD_WIFI_ANDA"
@@ -77,7 +77,7 @@ Library bawaan ESP32 Arduino Core yang digunakan: `SPI`, `Wire`, `WiFi`, `WiFiCl
    ```
    *(File `secrets.h` di-ignore oleh Git agar kredensial tidak ikut ter-push ke repositori).*
 2. **Buka di Arduino IDE:**
-   Buka file `esp32_classic_csi_ENHANCE/esp32_classic_csi_ENHANCE.ino`. Pastikan nama folder dan file `.ino` tetap sama (`esp32_classic_csi_ENHANCE`).
+   Buka file `project-smart-attendance/project-smart-attendance.ino`. Pastikan nama folder dan file `.ino` tetap sama (`project-smart-attendance`), karena Arduino IDE mewajibkan keduanya identik.
 3. **Upload ke ESP32:**
    Pilih board **DOIT ESP32 DEVKIT V1** (atau **ESP32 Dev Module**), pilih port COM yang sesuai, lalu klik **Upload**.
 
